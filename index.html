@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A personal, editable 2027 vision board built with HTML, CSS and JavaScript.">
+  <title>My 2027 Vision Board ✨</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="My 2027 Vision Board home">
+        <span class="brand-mark">✦</span>
+        <span>my little dream space</span>
+      </a>
+      <span class="year-pill">MY 2027 · THE YEAR I BUILD</span>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">A LITTLE PLAN. A LOT OF POSSIBILITY.</p>
+        <h1>Dear 2027,<br><span>let's make it happen.</span></h1>
+        <p class="hero-copy">A living moodboard for the person I'm becoming. Dream big, take tiny steps, and celebrate every bit of progress.</p>
+        <a class="primary-link" href="#dreams">Explore my dreams <span aria-hidden="true">↓</span></a>
+        <div class="hero-sparkle sparkle-one">✧</div>
+        <div class="hero-sparkle sparkle-two">✦</div>
+      </section>
+
+      <section class="quote-strip" aria-label="Daily reminder">
+        <span>✿</span>
+        <p id="dailyQuote">Small steps still move you forward.</p>
+        <span>✿</span>
+      </section>
+
+      <section class="section-heading" id="dreams">
+        <div>
+          <p class="eyebrow">THE THINGS I'M WORKING TOWARDS</p>
+          <h2>My dream board</h2>
+        </div>
+        <button class="outline-button" id="addDreamButton" type="button">＋ Add a dream</button>
+      </section>
+
+      <section class="dream-grid" id="dreamGrid" aria-live="polite">
+        <!-- Dream cards are added by JavaScript. -->
+      </section>
+
+      <section class="progress-panel">
+        <div class="progress-copy">
+          <p class="eyebrow">PROGRESS, NOT PERFECTION</p>
+          <h2>Every little win counts.</h2>
+          <p>Tick a dream when you've taken a meaningful step towards it.</p>
+        </div>
+        <div class="progress-side">
+          <div class="progress-numbers"><strong id="completedCount">0</strong><span>of</span><strong id="totalCount">0</strong><span>dreams in progress</span></div>
+          <div class="progress-track" role="progressbar" aria-label="Dreams completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="progress-caption" id="progressCaption">Your story is just getting started ✨</p>
+        </div>
+      </section>
+
+      <section class="note-card">
+        <div class="note-icon">♡</div>
+        <div>
+          <p class="eyebrow">A NOTE TO MY FUTURE SELF</p>
+          <h2>You don't have to have it all figured out.</h2>
+          <p>Keep showing up. Keep learning. Be proud of the small brave things you do when nobody is watching.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Made with curiosity, courage & a little bit of code.</p>
+      <span>© 2027 · My Vision Board</span>
+    </footer>
+  </div>
+
+  <dialog id="dreamDialog" class="dream-dialog">
+    <form id="dreamForm" method="dialog">
+      <div class="dialog-heading">
+        <div>
+          <p class="eyebrow">ADD SOMETHING TO YOUR FUTURE</p>
+          <h2 id="dialogTitle">Add a dream</h2>
+        </div>
+        <button class="close-button" id="closeDialogButton" type="button" aria-label="Close dialog">×</button>
+      </div>
+      <label for="dreamTitle">Dream title</label>
+      <input id="dreamTitle" name="dreamTitle" maxlength="55" placeholder="e.g. Become confident in Python" required>
+      <label for="dreamCategory">Category</label>
+      <select id="dreamCategory" name="dreamCategory">
+        <option>Career</option>
+        <option>Learning</option>
+        <option>Money</option>
+        <option>Travel</option>
+        <option>Personal growth</option>
+        <option>Health & habits</option>
+        <option>Fun</option>
+      </select>
+      <label for="dreamNote">Tiny next step</label>
+      <textarea id="dreamNote" name="dreamNote" rows="3" maxlength="140" placeholder="What is one small action you can take?"></textarea>
+      <div class="dialog-actions">
+        <button class="outline-button" id="cancelButton" type="button">Cancel</button>
+        <button class="primary-button" type="submit">Save dream ✨</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
